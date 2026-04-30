@@ -1,0 +1,59 @@
+<<<<<<< HEAD
+# ========= 0) Environment setup =========
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+pip install torch torchvision torchaudio --no-cache-dir
+
+# ========= 1) Data preprocessing =========
+python src/data/preprocess.py
+python src/data/split_balance.py
+
+# ========= 2) Baseline pipeline (optional for comparison) =========
+python src/train/train_baseline.py --train-path data/interim/balanced_train.csv --val-path data/interim/val.csv --test-path data/interim/test.csv --epochs 5
+python src/train/evaluate.py --checkpoint outputs/checkpoints/baseline_roberta/best --test-path data/interim/test.csv --eval-batch-size 64
+python src/explainability/run_explainability.py --checkpoint outputs/checkpoints/baseline_roberta/best --test-path data/interim/test.csv --num-samples 2 --sample-label 1 --alpha 0.5
+
+# ========= 3) Improved pipeline =========
+# C2: privacy masking
+python src/data/privacy_masking.py
+
+# C3 (+ C1/C2/C4 together): train fusion model with metadata + intrinsic attention explanations
+python src/train/train_improved_fusion.py --model-name "distilbert-base-uncased" --epochs 5
+
+# C5: deployment-oriented benchmark (latency, throughput, memory, explanation overhead)
+python src/inference/benchmark.py --checkpoint outputs/checkpoints/improved_lightweight/best_fusion.pt --model-name "distilbert-base-uncased" --batch-size 32 --max-samples 300
+
+# ========= 4) Full ablation + final comparison report (all 6 experiments) =========
+python src/train/evaluate_experiments.py --run-training --skip-if-checkpoint-exists --eval-batch-size 32 --max-benchmark-samples 300 --warmup-runs 5 --epochs 5
+
+=======
+# ========= 0) Environment setup =========
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+pip install torch torchvision torchaudio --no-cache-dir
+
+# ========= 1) Data preprocessing =========
+python src/data/preprocess.py
+python src/data/split_balance.py
+
+# ========= 2) Baseline pipeline (optional for comparison) =========
+python src/train/train_baseline.py --train-path data/interim/balanced_train.csv --val-path data/interim/val.csv --test-path data/interim/test.csv --epochs 5
+python src/train/evaluate.py --checkpoint outputs/checkpoints/baseline_roberta/best --test-path data/interim/test.csv --eval-batch-size 64
+python src/explainability/run_explainability.py --checkpoint outputs/checkpoints/baseline_roberta/best --test-path data/interim/test.csv --num-samples 2 --sample-label 1 --alpha 0.5
+
+# ========= 3) Improved pipeline =========
+# C2: privacy masking
+python src/data/privacy_masking.py
+
+# C3 (+ C1/C2/C4 together): train fusion model with metadata + intrinsic attention explanations
+python src/train/train_improved_fusion.py --model-name "distilbert-base-uncased" --epochs 5
+
+# C5: deployment-oriented benchmark (latency, throughput, memory, explanation overhead)
+python src/inference/benchmark.py --checkpoint outputs/checkpoints/improved_lightweight/best_fusion.pt --model-name "distilbert-base-uncased" --batch-size 32 --max-samples 300
+
+# ========= 4) Full ablation + final comparison report (all 6 experiments) =========
+python src/train/evaluate_experiments.py --run-training --skip-if-checkpoint-exists --eval-batch-size 32 --max-benchmark-samples 300 --warmup-runs 5 --epochs 5
+
+>>>>>>> af1054e (Initial upload)

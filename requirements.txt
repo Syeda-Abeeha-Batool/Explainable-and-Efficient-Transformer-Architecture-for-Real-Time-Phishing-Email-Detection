@@ -1,0 +1,73 @@
+<<<<<<< HEAD
+# Core
+numpy
+pandas
+scipy
+scikit-learn
+tqdm
+
+# Deep learning / NLP
+transformers
+datasets
+tokenizers
+sentencepiece
+accelerate
+
+# Explainability
+lime
+transformers-interpret
+
+# Classical ML baselines (optional but recommended)
+xgboost
+
+# Text processing / preprocessing
+nltk
+beautifulsoup4
+lxml
+regex
+
+# Visualization / reporting
+matplotlib
+seaborn
+
+# Utility / benchmarking
+psutil
+jupyter
+notebook
+=======
+# Core
+numpy
+pandas
+scipy
+scikit-learn
+tqdm
+
+# Deep learning / NLP
+transformers
+datasets
+tokenizers
+sentencepiece
+accelerate
+
+# Explainability
+lime
+transformers-interpret
+
+# Classical ML baselines (optional but recommended)
+xgboost
+
+# Text processing / preprocessing
+nltk
+beautifulsoup4
+lxml
+regex
+
+# Visualization / reporting
+matplotlib
+seaborn
+
+# Utility / benchmarking
+psutil
+jupyter
+notebook
+>>>>>>> af1054e (Initial upload)
